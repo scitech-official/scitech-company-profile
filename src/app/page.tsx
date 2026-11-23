@@ -14,6 +14,7 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import CompanyProfileModal from "@/components/CompanyProfileModal";
 import DatasheetModal from "@/components/DatasheetModal";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -58,6 +59,7 @@ export default function Home() {
 
   return (
     <>
+      <SmoothScroll />
       <Navbar
         headerScrolled={headerScrolled}
         activeNav={activeNav}
