@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/*
+ * Brand color tokens → utilities such as bg-brand-orange-ink, text-brand-blue-ink.
+ * - brand-orange / brand-blue: original brand hues. Use for decoration, and for text on dark
+ *   backgrounds (#fe7a00 on slate-900 = 6.8:1).
+ * - *-ink: darker shade of the same hue for text on light backgrounds and for buttons with white
+ *   text (WCAG AA ≥ 4.5:1: orange-ink 5.02:1, blue-ink 6.25:1 on white).
+ */
+@theme {
+  --color-brand-orange: #fe7a00;
+  --color-brand-orange-ink: #b85000;
+  --color-brand-orange-ink-hover: #9a4300;
+  --color-brand-blue: #0086c9;
+  --color-brand-blue-ink: #006699;
+  --color-brand-blue-ink-hover: #00557f;
+}
+
 @layer theme {
   :root {
     --brand-blue: #0086c9;
@@ -57,95 +73,73 @@ h1, h2, h3, h4, .font-display {
   text-wrap: balance;
 }
 
-code, pre, .font-mono, .tech-mono {
+/* Mono is reserved for technical data: specs, metrics, stack, tags. */
+code, pre, .font-mono {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.tech-badge {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.725rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+/* Keep anchored sections clear of the sticky 72px header. */
+section[id] {
+  scroll-margin-top: 80px;
 }
 
 /* ==========================================
-   CUSTOM SHADOWS
+   FOCUS (keyboard users must always see where they are)
    ========================================== */
-.shadow-glow-orange {
-  box-shadow: 0 0 30px -4px rgba(254, 122, 0, 0.5),
-              0 0 60px -8px rgba(254, 122, 0, 0.2);
+:focus-visible {
+  outline: 2px solid #0086c9;
+  outline-offset: 2px;
 }
 
-.shadow-glow-blue {
-  box-shadow: 0 0 30px -4px rgba(0, 134, 201, 0.5),
-              0 0 60px -8px rgba(0, 134, 201, 0.2);
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #b85000;
+  box-shadow: 0 0 0 3px rgba(184, 80, 0, 0.25);
 }
 
-.shadow-card-hover {
-  box-shadow: 0 25px 50px -8px rgba(0, 134, 201, 0.15),
-              0 12px 20px -6px rgba(254, 122, 0, 0.08);
+::selection {
+  background-color: rgba(254, 122, 0, 0.2);
+  color: inherit;
 }
 
 /* ==========================================
-   SCROLL-REVEAL ANIMATIONS
+   SCROLL-REVEAL
+   Content is hidden before reveal only when JS is running
+   (layout.tsx adds `js` to <html>), so it never stays invisible.
    ========================================== */
+.js .reveal-hidden {
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(254, 122, 0, 0.4); }
-  50% { box-shadow: 0 0 20px 6px rgba(254, 122, 0, 0.15); }
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
 }
 
 .animate-fade-in-up {
@@ -161,36 +155,7 @@ code, pre, .font-mono, .tech-mono {
 }
 
 .animate-scale-in {
-  animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s ease-in-out infinite;
-}
-
-@keyframes pingSlow {
-  0% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(2.3); opacity: 0; }
-  100% { transform: scale(2.3); opacity: 0; }
-}
-
-.animate-ping-slow {
-  animation: pingSlow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-/* Subtle tech grid patterns */
-.bg-tech-grid {
-  background-image: radial-gradient(rgba(0, 134, 201, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.bg-tech-dots-dark {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Stagger animation delays */
@@ -204,137 +169,20 @@ code, pre, .font-mono, .tech-mono {
 .delay-800 { animation-delay: 800ms; }
 
 /* ==========================================
-   HEADER POLISH
+   BACKGROUND PATTERNS
    ========================================== */
-.header-scrolled {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06),
-              0 4px 12px rgba(0, 0, 0, 0.04);
+.bg-tech-grid {
+  background-image: radial-gradient(rgba(0, 134, 201, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-tech-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* ==========================================
-   NAVIGATION LINK UNDERLINE EFFECT
-   ========================================== */
-.nav-link {
-  position: relative;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: #fe7a00;
-  border-radius: 1px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  transform: translateX(-50%);
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-/* ==========================================
-   CTA BUTTON POLISH
-   ========================================== */
-.cta-primary {
-  position: relative;
-  overflow: hidden;
-}
-
-.cta-primary::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.15),
-    transparent
-  );
-  transition: left 0.5s ease;
-}
-
-.cta-primary:hover::before {
-  left: 100%;
-}
-
-/* ==========================================
-   CARD INTERACTIONS
-   ========================================== */
-.card-interactive {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.card-interactive:hover {
-  transform: translateY(-4px);
-}
-
-/* ==========================================
-   TIMELINE CONNECTOR
-   ========================================== */
-.timeline-connector {
-  background: linear-gradient(
-    90deg,
-    #0086c9 0%,
-    #0086c9 20%,
-    #fe7a00 40%,
-    #fe7a00 60%,
-    #0086c9 80%,
-    #0086c9 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 6s linear infinite;
-}
-
-/* ==========================================
-   IMAGE OVERLAY GRADIENT
-   ========================================== */
-.image-overlay-gradient {
-  background: linear-gradient(
-    to top,
-    rgba(15, 23, 42, 0.90) 0%,
-    rgba(15, 23, 42, 0.40) 40%,
-    rgba(15, 23, 42, 0.05) 70%,
-    transparent 100%
-  );
-}
-
-/* ==========================================
-   SECTION DIVIDER
-   ========================================== */
-.section-divider {
-  width: 48px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #0086c9, #fe7a00);
-}
-
-/* ==========================================
-   FORM INPUTS FOCUS
-   ========================================== */
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: #fe7a00 !important;
-  box-shadow: 0 0 0 3px rgba(254, 122, 0, 0.1);
-}
-
-/* ==========================================
-   SELECTION COLOR
-   ========================================== */
-::selection {
-  background-color: rgba(254, 122, 0, 0.2);
-  color: inherit;
-}
-
-/* ==========================================
-   SCROLLBAR STYLING (Webkit)
+   SCROLLBAR (Webkit)
    ========================================== */
 ::-webkit-scrollbar {
   width: 8px;
@@ -345,16 +193,17 @@ textarea:focus {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0086c9, #fe7a00);
+  background: #94a3b8;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #006699, #e56e00);
+  background: #64748b;
 }
 
 /* ==========================================
-   HIGH-TECH HARDWARE HOTSPOT PINS
+   HYDRA HOTSPOT PIN — the only looping animation on the page,
+   applied to the selected pin to show which component is inspected.
    ========================================== */
 .hotspot-pulse {
   animation: hotspotPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -394,8 +243,21 @@ textarea:focus {
   }
 }
 
-.tech-grid-border {
-  background-image: linear-gradient(to right, rgba(226, 232, 240, 0.8) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(226, 232, 240, 0.8) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-hidden {
+    opacity: 1;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

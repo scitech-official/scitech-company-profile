@@ -149,20 +149,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth`}>
+    // suppressHydrationWarning: the inline script below adds the `js` class before hydration.
+    <html
+      lang="id"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/Group 6.png" type="image/png" sizes="any" />
         <link rel="apple-touch-icon" href="/Group 6.png" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
-        />
+        {/* Marks JS as available so scroll-reveal may hide content; without JS everything stays visible. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
         />
       </head>
-      <body className="bg-white text-slate-800 antialiased selection:bg-[#fe7a00] selection:text-white">
+      <body className="bg-white text-slate-800 antialiased selection:bg-brand-orange-ink selection:text-white">
         {children}
       </body>
     </html>

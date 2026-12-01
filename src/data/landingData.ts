@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/Icon";
+
 export interface SmartValue {
   letter: string;
   pillar: string;
@@ -21,10 +23,6 @@ export interface PortfolioItem {
   num: string;
   cat: string;
   filterGroup: "iot" | "ai" | "software" | "gov";
-  catColor: string;
-  hoverBorder: string;
-  hoverText: string;
-  hoverBg: string;
   img: string;
   alt: string;
   title: string;
@@ -64,7 +62,7 @@ export interface FaqItem {
 }
 
 export interface ComplianceBadge {
-  icon: string;
+  icon: IconName;
   title: string;
   desc: string;
   color: string;
@@ -226,10 +224,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     num: "01",
     cat: "Software & Edukasi",
     filterGroup: "software",
-    catColor: "text-[#0086c9]",
-    hoverBorder: "hover:border-[#0086c9]",
-    hoverText: "group-hover:text-[#0086c9]",
-    hoverBg: "group-hover:bg-blue-50/60 group-hover:border-blue-200/50",
     img: "/Portofolio Ramadhan Camp.jpeg",
     alt: "Ramadhan Camp Event",
     title: "Ramadhan Camp — Anatomi Komputasi",
@@ -245,10 +239,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     num: "02",
     cat: "Smart Farming & IoT",
     filterGroup: "iot",
-    catColor: "text-[#fe7a00]",
-    hoverBorder: "hover:border-[#fe7a00]",
-    hoverText: "group-hover:text-[#fe7a00]",
-    hoverBg: "group-hover:bg-orange-50/60 group-hover:border-orange-200/50",
     img: "/Portofolio Hydra Greenhouse.jpeg",
     alt: "HYDRA Greenhouse smart irrigation",
     title: "HYDRA Greenhouse Smart Irrigation",
@@ -264,10 +254,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     num: "03",
     cat: "Sektor Publik & Gov-Tech",
     filterGroup: "gov",
-    catColor: "text-[#0086c9]",
-    hoverBorder: "hover:border-[#0086c9]",
-    hoverText: "group-hover:text-[#0086c9]",
-    hoverBg: "group-hover:bg-blue-50/60 group-hover:border-blue-200/50",
     img: "/Portofolio Web Rekomdendasi SMP Pasirian.png",
     alt: "Web Rekomendasi SMP Pasirian",
     title: "Web Dasbor Rekomendasi SMP Pasirian",
@@ -283,10 +269,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     num: "04",
     cat: "Audit Data & AI Analitik",
     filterGroup: "ai",
-    catColor: "text-[#fe7a00]",
-    hoverBorder: "hover:border-[#fe7a00]",
-    hoverText: "group-hover:text-[#fe7a00]",
-    hoverBg: "group-hover:bg-orange-50/60 group-hover:border-orange-200/50",
     img: "/radarjember_infografis.png",
     alt: "Evaluasi dan Klasifikasi Pengguna Aplikasi radarjember.net",
     title: "Audit Software & UX Radar Jember",
@@ -302,10 +284,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     num: "05",
     cat: "AI Security & NLP Defense",
     filterGroup: "ai",
-    catColor: "text-[#fe7a00]",
-    hoverBorder: "hover:border-[#fe7a00]",
-    hoverText: "group-hover:text-[#fe7a00]",
-    hoverBg: "group-hover:bg-orange-50/60 group-hover:border-orange-200/50",
     img: "/Porto Web Deteksi Promosi Judol.png",
     alt: "Filter NLP Spam Judi Online",
     title: "Dasbor AI Filter Spam Judi Online",
@@ -321,10 +299,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     num: "06",
     cat: "Sektor Instansi Pendidikan",
     filterGroup: "gov",
-    catColor: "text-[#0086c9]",
-    hoverBorder: "hover:border-[#0086c9]",
-    hoverText: "group-hover:text-[#0086c9]",
-    hoverBg: "group-hover:bg-blue-50/60 group-hover:border-blue-200/50",
     img: "/Porto_SSAS.jpg",
     alt: "Smart School Attendance System (SSAS) - Presensi Gerbang Pintar Berbasis Barcode",
     title: "Smart School Attendance System (SSAS)",
@@ -340,10 +314,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     num: "07",
     cat: "Sektor UMKM Pendidikan",
     filterGroup: "software",
-    catColor: "text-[#0086c9]",
-    hoverBorder: "hover:border-[#0086c9]",
-    hoverText: "group-hover:text-[#0086c9]",
-    hoverBg: "group-hover:bg-blue-50/60 group-hover:border-blue-200/50",
     img: "/Porto_Sistem Manajemen Bimbel.jpg",
     alt: "Sistem Manajemen Bimbel - Dashboard dan Otomasi Pembukuan UMKM",
     title: "Sistem Manajemen Bimbel",
@@ -371,7 +341,7 @@ export const TIMELINE_STEPS: TimelineStep[] = [
     title: "Perancangan & Blueprint",
     desc: "Penyusunan arsitektur sistem, wireframe UI/UX, skematik sirkuit hardware, serta skema basis data terintegrasi.",
     output: "Output: Blueprint Arsitektur & Mockup",
-    bg: "bg-[#0086c9]",
+    bg: "bg-brand-blue-ink",
   },
   {
     num: "03",
@@ -379,7 +349,7 @@ export const TIMELINE_STEPS: TimelineStep[] = [
     title: "Pengembangan & Perakitan",
     desc: "Rekayasa kode backend & frontend, fabrikasi PCB hardware, perakitan unit IoT, dan training model AI spesifik.",
     output: "Output: Prototipe Berfungsi & Test Suite",
-    bg: "bg-[#fe7a00]",
+    bg: "bg-brand-orange-ink",
   },
   {
     num: "04",
@@ -387,7 +357,7 @@ export const TIMELINE_STEPS: TimelineStep[] = [
     title: "Deployment & Pengujian Lapangan",
     desc: "Pemasangan unit fisik di lapangan, konfigurasi cloud, uji beban (load test), serta verifikasi keamanan SSL/TLS.",
     output: "Output: Factory Acceptance Test (FAT)",
-    bg: "bg-[#0086c9]",
+    bg: "bg-brand-blue-ink",
   },
   {
     num: "05",
@@ -401,31 +371,31 @@ export const TIMELINE_STEPS: TimelineStep[] = [
 
 export const COMPLIANCE_BADGES: ComplianceBadge[] = [
   {
-    icon: "verified_user",
+    icon: "lock",
     title: "NDA Prioritas Hukum",
     desc: "Penandatanganan Non-Disclosure Agreement resmi sebelum data internal diakses. Kepemilikan kode sumber & IP 100% milik klien.",
-    color: "text-[#fe7a00]",
+    color: "text-brand-orange-ink",
     bg: "bg-orange-50",
   },
   {
-    icon: "health_and_safety",
+    icon: "wrench",
     title: "Garansi SLA 99.9% Maintenance",
     desc: "Garansi purna-jual 6–12 bulan pasca-deployment, mencakup perbaikan bug, pemeliharaan hardware, dan kalibrasi sensor.",
-    color: "text-[#0086c9]",
+    color: "text-brand-blue-ink",
     bg: "bg-blue-50",
   },
   {
-    icon: "security",
+    icon: "shield-check",
     title: "Keamanan OWASP Top 10",
     desc: "Standar rekayasa software aman terhadap celah injeksi SQL, deface situs, dan enkripsi transport SSL/TLS end-to-end.",
-    color: "text-emerald-600",
+    color: "text-emerald-700",
     bg: "bg-emerald-50",
   },
   {
-    icon: "ac_unit",
+    icon: "droplets",
     title: "Weatherproof IP67 Iklim Tropis",
     desc: "Uji ketahanan perangkat keras outdoor terhadap siraman air, kelembapan tanah, serta sengatan panas matahari konstan.",
-    color: "text-[#0086c9]",
+    color: "text-brand-blue-ink",
     bg: "bg-blue-50",
   },
 ];

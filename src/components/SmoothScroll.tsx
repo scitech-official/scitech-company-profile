@@ -5,12 +5,27 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+/** Moves keyboard focus to an anchor target that opted in with tabIndex (e.g. <main id="konten">). */
+function focusAnchorTarget(element: HTMLElement) {
+  if (element.hasAttribute("tabindex")) element.focus({ preventScroll: true });
+}
+
 export default function SmoothScroll() {
   useEffect(() => {
-    // Register GSAP ScrollTrigger plugin
+    // Respect the OS "reduce motion" setting: native scrolling, no parallax.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const handleNativeAnchor = (e: MouseEvent) => {
+        const href = (e.target as HTMLElement)?.closest("a")?.getAttribute("href");
+        if (!href || !href.startsWith("#") || href.length < 2) return;
+        const element = document.querySelector<HTMLElement>(href);
+        if (element) focusAnchorTarget(element);
+      };
+      document.addEventListener("click", handleNativeAnchor);
+      return () => document.removeEventListener("click", handleNativeAnchor);
+    }
+
     gsap.registerPlugin(ScrollTrigger);
 
-    // Initialize Lenis Smooth Scroll
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -36,46 +51,20 @@ export default function SmoothScroll() {
       if (!target) return;
       const href = target.getAttribute("href");
       if (href && href.startsWith("#") && href.length > 1) {
-        const element = document.querySelector(href);
+        const element = document.querySelector<HTMLElement>(href);
         if (element) {
           e.preventDefault();
-          lenis.scrollTo(element as HTMLElement, { offset: -70, duration: 1.2 });
+          lenis.scrollTo(element, { offset: -70, duration: 1.2 });
+          focusAnchorTarget(element);
         }
       }
     };
 
     document.addEventListener("click", handleAnchorClick);
 
-    // =========================================================================
-    // GSAP SCROLLTRIGGER ANIMATIONS
-    // =========================================================================
     const ctx = gsap.context(() => {
-      // 1. Hero Section: Subtle Parallax Float
-      gsap.to("#tentang", {
-        scrollTrigger: {
-          trigger: "#tentang",
-          start: "top bottom",
-          end: "top 60%",
-          scrub: 1,
-        },
-      });
-
-      // 2. Smart Values: Staggered Fade Up
-      gsap.from(".card-interactive", {
-        scrollTrigger: {
-          trigger: "#tentang",
-          start: "top 80%",
-        },
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
-      });
-
-      // 3. HYDRA Showcase: High-Tech Parallax Scrub
-      const hydraSection = document.getElementById("produk");
-      if (hydraSection) {
+      // HYDRA showcase: subtle image scale while the section scrolls through.
+      if (document.getElementById("produk")) {
         gsap.fromTo(
           "#produk img",
           { scale: 0.95 },
@@ -92,11 +81,9 @@ export default function SmoothScroll() {
         );
       }
 
-      // Refresh ScrollTrigger to ensure all dimensions are aligned with Lenis
       ScrollTrigger.refresh();
     });
 
-    // Cleanup on unmount
     return () => {
       document.removeEventListener("click", handleAnchorClick);
       ctx.revert();

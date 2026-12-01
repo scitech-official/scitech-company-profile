@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import SmartValues from "@/components/SmartValues";
@@ -60,6 +60,12 @@ export default function Home() {
   return (
     <>
       <SmoothScroll />
+      <a
+        href="#konten"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-slate-900 focus:text-white focus:text-sm focus:font-semibold"
+      >
+        Lewati ke konten utama
+      </a>
       <Navbar
         headerScrolled={headerScrolled}
         activeNav={activeNav}
@@ -68,7 +74,7 @@ export default function Home() {
         onOpenCompanyProfile={() => setShowCompanyProfileModal(true)}
       />
 
-      <main>
+      <main id="konten" tabIndex={-1} className="focus:outline-none">
         <Hero onOpenCompanyProfile={() => setShowCompanyProfileModal(true)} />
         <SmartValues />
         <ServicesSection />
@@ -82,15 +88,11 @@ export default function Home() {
 
       <Footer />
 
-      <CompanyProfileModal
-        isOpen={showCompanyProfileModal}
-        onClose={() => setShowCompanyProfileModal(false)}
-      />
+      {showCompanyProfileModal && (
+        <CompanyProfileModal onClose={() => setShowCompanyProfileModal(false)} />
+      )}
 
-      <DatasheetModal
-        isOpen={showDatasheetModal}
-        onClose={() => setShowDatasheetModal(false)}
-      />
+      {showDatasheetModal && <DatasheetModal onClose={() => setShowDatasheetModal(false)} />}
     </>
   );
 }

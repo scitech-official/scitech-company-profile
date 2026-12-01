@@ -1,27 +1,31 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useEffect, useState } from "react";
 
+/**
+ * Reports once when the element first enters the viewport.
+ * Returns a callback ref (not a ref object) so reading `inView` during render is safe.
+ */
 export function useInView(threshold = 0.15) {
-  const ref = useRef<HTMLDivElement>(null);
+  const [node, setNode] = useState<Element | null>(null);
   const [inView, setInView] = useState(false);
 
+  const ref = useCallback((el: Element | null) => setNode(el), []);
+
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    if (!node) return;
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setInView(true);
-          obs.unobserve(el);
+          obs.disconnect();
         }
       },
       { threshold }
     );
-    obs.observe(el);
+    obs.observe(node);
     return () => obs.disconnect();
-  }, [threshold]);
+  }, [node, threshold]);
 
   return { ref, inView };
 }
-

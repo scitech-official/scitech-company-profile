@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
+import Icon from "@/components/Icon";
 
 interface NavbarProps {
   headerScrolled: boolean;
@@ -10,6 +12,18 @@ interface NavbarProps {
   onOpenCompanyProfile: () => void;
 }
 
+const NAV_ITEMS = [
+  { label: "Layanan", href: "#layanan", id: "layanan" },
+  { label: "Produk", href: "#produk", id: "produk" },
+  { label: "Portofolio", href: "#portofolio", id: "portofolio" },
+  { label: "Alur Kerja", href: "#alur-kerja", id: "alur-kerja" },
+  { label: "FAQ", href: "#faq", id: "faq" },
+  { label: "Kontak", href: "#kontak", id: "kontak" },
+];
+
+const WA_URL =
+  "https://wa.me/6289513259281?text=Halo%20SCI%20Tech,%20saya%20ingin%20konsultasikan%20proyek%20teknologi.";
+
 export default function Navbar({
   headerScrolled,
   activeNav,
@@ -17,56 +31,53 @@ export default function Navbar({
   setMobileMenuOpen,
   onOpenCompanyProfile,
 }: NavbarProps) {
-  const navItems = [
-    { label: "Layanan", href: "#layanan", id: "layanan" },
-    { label: "Produk", href: "#produk", id: "produk" },
-    { label: "Portofolio", href: "#portofolio", id: "portofolio" },
-    { label: "Alur Kerja", href: "#alur-kerja", id: "alur-kerja" },
-    { label: "FAQ", href: "#faq", id: "faq" },
-    { label: "Kontak", href: "#kontak", id: "kontak" },
-  ];
+  // Esc closes the mobile menu.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileMenuOpen, setMobileMenuOpen]);
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b transition-all duration-300 ${
-        headerScrolled ? "border-slate-200/90 shadow-xs" : "border-transparent"
+      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b transition-colors duration-300 ${
+        headerScrolled ? "border-slate-200" : "border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[72px]">
           {/* Brand Logo */}
-          <a aria-label="Beranda SCI Tech" className="flex items-center gap-3 group" href="#">
-            <div className="relative flex items-center gap-2">
-              <div className="relative h-9 w-9 shrink-0">
-                <Image
-                  src="/Group 6.png"
-                  alt="SCI Tech Emblem"
-                  fill
-                  className="object-contain transition-transform duration-300 group-hover:scale-105"
-                  priority
-                />
-              </div>
-              <div className="relative h-6 w-32 shrink-0">
-                <Image src="/Group 14.png" alt="SCI Tech Logo" fill className="object-contain" priority />
-              </div>
-            </div>
+          <a aria-label="SCI Tech, kembali ke atas" className="flex items-center gap-2" href="#">
+            <span className="relative h-9 w-9 shrink-0">
+              <Image src="/Group 6.png" alt="" fill className="object-contain" priority />
+            </span>
+            <span className="relative h-6 w-32 shrink-0">
+              <Image src="/Group 14.png" alt="" fill className="object-contain" priority />
+            </span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Navigasi Utama" className="hidden lg:flex items-center gap-7">
-            {navItems.map((item) => {
+          <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-7">
+            {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.id;
               return (
                 <a
-                  key={item.label}
-                  className={`text-[13px] font-medium tracking-wide transition-all relative py-1 ${
-                    isActive ? "text-[#fe7a00] font-semibold" : "text-slate-600 hover:text-[#fe7a00]"
+                  key={item.id}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative py-1 text-sm transition-colors ${
+                    isActive ? "text-slate-900 font-semibold" : "text-slate-600 font-medium hover:text-slate-900"
                   }`}
                   href={item.href}
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#fe7a00] rounded-full animate-fade-in" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-0.5 left-0 w-full h-0.5 bg-brand-orange rounded-full animate-fade-in"
+                    />
                   )}
                 </a>
               );
@@ -78,66 +89,66 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenCompanyProfile}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 text-xs font-semibold transition-all hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 text-sm font-medium transition-colors hover:bg-slate-50 cursor-pointer"
             >
-              <span>📄 Company Profile</span>
+              <Icon name="file-text" />
+              Company Profile
             </button>
             <a
-              className="cta-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#fe7a00] hover:bg-[#e56e00] shadow-sm hover:shadow-glow-orange transition-all duration-300"
-              href="https://wa.me/6289513259281?text=Halo%20SCI%20Tech,%20saya%20ingin%20konsultasikan%20proyek%20teknologi."
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-orange-ink hover:bg-brand-orange-ink-hover transition-colors"
+              href={WA_URL}
               rel="noopener noreferrer"
               target="_blank"
             >
-              <span>Konsultasi Proyek</span>
-              <span className="text-sm">↗</span>
+              Konsultasi Proyek
+              <Icon name="arrow-up-right" />
+              <span className="sr-only">(membuka WhatsApp di tab baru)</span>
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Controls */}
           <div className="flex lg:hidden items-center gap-2">
             <button
               type="button"
               onClick={onOpenCompanyProfile}
-              className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 text-xs font-semibold cursor-pointer"
-              title="Unduh Company Profile"
+              aria-label="Lihat company profile"
+              className="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer"
             >
-              📄 PDF
+              <Icon name="file-text" className="w-5 h-5" />
             </button>
             <button
               type="button"
-              aria-label="Toggle navigation menu"
+              aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {mobileMenuOpen ? (
-                  <path d="M6 18L18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                ) : (
-                  <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                )}
-              </svg>
+              <Icon name={mobileMenuOpen ? "x" : "menu"} className="w-5 h-5" />
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-slate-100 animate-fade-in-up">
-            <nav className="flex flex-col space-y-1">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    activeNav === item.id
-                      ? "bg-orange-50 text-[#fe7a00] font-semibold"
-                      : "text-slate-700 hover:bg-slate-50"
-                  }`}
-                  href={item.href}
-                >
-                  {item.label}
-                </a>
-              ))}
+          <div id="mobile-nav" className="lg:hidden py-4 border-t border-slate-100 animate-fade-in">
+            <nav aria-label="Navigasi utama (seluler)" className="flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeNav === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    aria-current={isActive ? "true" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`px-3 py-2.5 rounded-lg text-base transition-colors ${
+                      isActive ? "bg-orange-50 text-slate-900 font-semibold" : "text-slate-700 font-medium hover:bg-slate-50"
+                    }`}
+                    href={item.href}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
             <div className="pt-4 mt-3 border-t border-slate-100 flex flex-col gap-2.5">
               <button
@@ -146,18 +157,21 @@ export default function Navbar({
                   setMobileMenuOpen(false);
                   onOpenCompanyProfile();
                 }}
-                className="w-full text-center py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer"
               >
-                📄 Unduh Company Profile (PDF)
+                <Icon name="file-text" />
+                Lihat Company Profile
               </button>
               <a
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-2.5 rounded-xl bg-[#fe7a00] hover:bg-[#e56e00] text-white text-xs font-bold shadow-md transition-colors"
-                href="https://wa.me/6289513259281?text=Halo%20SCI%20Tech,%20saya%20ingin%20konsultasikan%20proyek%20teknologi."
+                className="w-full inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-brand-orange-ink hover:bg-brand-orange-ink-hover text-white text-sm font-semibold transition-colors"
+                href={WA_URL}
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                Konsultasikan Proyek Anda ↗
+                Konsultasikan Proyek Anda
+                <Icon name="arrow-up-right" />
+                <span className="sr-only">(membuka WhatsApp di tab baru)</span>
               </a>
             </div>
           </div>
@@ -166,4 +180,3 @@ export default function Navbar({
     </header>
   );
 }
-
