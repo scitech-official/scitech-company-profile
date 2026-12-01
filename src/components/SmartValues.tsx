@@ -2,6 +2,7 @@
 
 import { useInView } from "@/hooks/useInView";
 import { SMART_VALUES } from "@/data/landingData";
+import SectionHeader from "@/components/SectionHeader";
 
 export default function SmartValues() {
   const { ref: smartAnimRef, inView: smartAnimInView } = useInView(0.15);
@@ -9,20 +10,17 @@ export default function SmartValues() {
   return (
     <section ref={smartAnimRef} className="py-24 bg-[#f8f9fb] border-y border-slate-100" id="tentang">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className={`text-center max-w-2xl mx-auto mb-14 space-y-4 ${
-            smartAnimInView ? "animate-fade-in-up" : "reveal-hidden"
-          }`}
-        >
-          <p className="text-sm font-semibold text-brand-orange-ink">Fondasi Filosofi Rekayasa</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-            Prinsip <span className="text-brand-blue-ink">SMART</span> dalam Setiap Solusi
-          </h2>
-          <p className="text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
-            Kami memegang teguh 5 nilai fundamental untuk menjamin setiap proyek memberikan dampak strategis
-            berkesinambungan bagi mitra kami.
-          </p>
-        </div>
+        <SectionHeader
+          align="center"
+          eyebrow="Fondasi Filosofi Rekayasa"
+          title={
+            <>
+              Prinsip <span className="text-brand-blue-ink">SMART</span> dalam Setiap Solusi
+            </>
+          }
+          description="Kami memegang teguh 5 nilai fundamental untuk menjamin setiap proyek memberikan dampak strategis berkesinambungan bagi mitra kami."
+          className={`max-w-3xl mx-auto mb-14 ${smartAnimInView ? "animate-fade-in-up" : "reveal-hidden"}`}
+        />
 
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
           {SMART_VALUES.map((val, i) => {
@@ -42,10 +40,10 @@ export default function SmartValues() {
                 >
                   {val.letter}
                 </div>
-                <p className="mt-4 text-xs font-semibold text-slate-500">Pilar {val.pillar}</p>
-                <h3 className="text-base font-bold text-slate-900 mt-1 leading-tight">{val.title}</h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed flex-1">{val.desc}</p>
-                <p className="mt-5 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">{val.tag}</p>
+                <p className="mt-4 text-xs font-medium text-slate-500">Pilar {val.pillar}</p>
+                <h3 className="text-lg font-semibold text-slate-900 mt-1 leading-snug">{val.title}</h3>
+                <p className="text-md text-slate-600 mt-2 flex-1">{val.desc}</p>
+                <p className="mt-5 pt-3 border-t border-slate-100 text-xs font-medium text-slate-500">{val.tag}</p>
               </li>
             );
           })}

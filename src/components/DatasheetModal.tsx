@@ -30,8 +30,8 @@ export default function DatasheetModal({ onClose }: DatasheetModalProps) {
         {/* Header */}
         <div className="p-6 sm:p-8 bg-slate-800/80 border-b border-slate-700 flex items-start justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-brand-orange">Spesifikasi Perangkat Keras</p>
-            <h2 id={titleId} className="text-xl sm:text-2xl font-bold">
+            <p className="text-xs font-medium text-brand-orange">Spesifikasi Perangkat Keras</p>
+            <h2 id={titleId} className="text-xl sm:text-2xl font-semibold">
               HYDRA 01 Edge Industrial Controller
             </h2>
             <p className="text-sm text-slate-400">Arsitektur Otomasi Irigasi &amp; Telemetri Sensor Lapangan</p>
@@ -75,7 +75,7 @@ export default function DatasheetModal({ onClose }: DatasheetModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-full border border-slate-600 text-sm font-semibold text-slate-300 hover:bg-slate-700 cursor-pointer"
+              className="px-4 py-2.5 rounded-full border border-slate-600 text-sm font-medium text-slate-300 hover:bg-slate-700 cursor-pointer"
             >
               Tutup
             </button>

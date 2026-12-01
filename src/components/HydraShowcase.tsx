@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useInView } from "@/hooks/useInView";
 import { HYDRA_HOTSPOTS } from "@/data/landingData";
 import Icon from "@/components/Icon";
+import SectionHeader from "@/components/SectionHeader";
 
 interface HydraShowcaseProps {
   onOpenDatasheet: () => void;
@@ -69,20 +70,19 @@ export default function HydraShowcase({ onOpenDatasheet }: HydraShowcaseProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Section Header */}
-        <div
-          className={`text-center max-w-3xl mx-auto mb-14 space-y-4 ${
-            produkAnimInView ? "animate-fade-in-up" : "reveal-hidden"
-          }`}
-        >
-          <p className="text-sm font-semibold text-brand-orange">Hardware Flagship · Produk Asli SCI Tech Jember</p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-            HYDRA 01 Edge Industrial Controller
-          </h2>
-          <p className="text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            Unit kendali komputasi cerdas di tingkat lokal (<em>edge intelligence</em>) yang dirancang khusus untuk
-            kondisi ekstrem iklim tropis, otomatisasi fertigasi presisi, dan telemetri jarak jauh.
-          </p>
-        </div>
+        <SectionHeader
+          align="center"
+          tone="dark"
+          eyebrow="Hardware Flagship · Produk Asli SCI Tech Jember"
+          title="HYDRA 01 Edge Industrial Controller"
+          description={
+            <>
+              Unit kendali komputasi cerdas di tingkat lokal (<em>edge intelligence</em>) yang dirancang khusus untuk
+              kondisi ekstrem iklim tropis, otomatisasi fertigasi presisi, dan telemetri jarak jauh.
+            </>
+          }
+          className={`max-w-3xl mx-auto mb-14 ${produkAnimInView ? "animate-fade-in-up" : "reveal-hidden"}`}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left: product photo with hotspot pins */}
@@ -138,7 +138,7 @@ export default function HydraShowcase({ onOpenDatasheet }: HydraShowcaseProps) {
                           className="absolute top-11 left-1/2 -translate-x-1/2 w-48 p-2.5 rounded-lg bg-slate-900/95 border border-slate-600 text-left z-30 animate-fade-in lg:hidden"
                         >
                           <span className="text-xs text-brand-orange block">{spot.subtitle}</span>
-                          <span className="text-sm font-bold text-white leading-tight block mt-0.5">{spot.title}</span>
+                          <span className="text-sm font-semibold text-white leading-snug block mt-0.5">{spot.title}</span>
                         </div>
                       )}
                     </div>
@@ -146,7 +146,7 @@ export default function HydraShowcase({ onOpenDatasheet }: HydraShowcaseProps) {
                 })}
               </div>
 
-              <p className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 text-emerald-400 text-xs font-semibold">
+              <p className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 text-emerald-400 text-xs font-medium">
                 <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-400" />
                 Unit operasional · siap implementasi
               </p>
@@ -161,7 +161,7 @@ export default function HydraShowcase({ onOpenDatasheet }: HydraShowcaseProps) {
               {QUICK_SPECS.map(([label, val]) => (
                 <div key={label} className="p-3 rounded-xl bg-slate-800/60 border border-slate-700 text-center">
                   <dt className="text-xs text-slate-400">{label}</dt>
-                  <dd className="text-sm font-bold font-mono text-white mt-1">{val}</dd>
+                  <dd className="text-sm font-semibold font-mono text-white mt-1">{val}</dd>
                 </div>
               ))}
             </dl>
@@ -175,19 +175,19 @@ export default function HydraShowcase({ onOpenDatasheet }: HydraShowcaseProps) {
           >
             <div className="rounded-2xl bg-slate-800/80 border border-slate-700 p-6 sm:p-7">
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-700">
-                <p className="text-sm font-semibold text-slate-300">Inspektor Komponen</p>
+                <p className="text-sm font-medium text-slate-300">Inspektor Komponen</p>
                 <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-700">
                   PIN {selectedHotspot.pinNumber} / {String(HYDRA_HOTSPOTS.length).padStart(2, "0")}
                 </span>
               </div>
 
               <div className="space-y-3" aria-live="polite">
-                <p className="text-sm font-semibold text-brand-orange">{selectedHotspot.subtitle}</p>
-                <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">{selectedHotspot.title}</h3>
+                <p className="text-sm font-medium text-brand-orange">{selectedHotspot.subtitle}</p>
+                <h3 className="text-xl font-semibold text-white leading-snug">{selectedHotspot.title}</h3>
                 <p className="text-base text-slate-300 leading-relaxed">{selectedHotspot.desc}</p>
 
                 <div className="mt-4 p-3 rounded-xl bg-slate-950/80 border border-slate-700">
-                  <p className="text-xs font-semibold text-slate-400">Spesifikasi standar industri</p>
+                  <p className="text-xs font-medium text-slate-400">Spesifikasi standar industri</p>
                   <p className="mt-1 font-mono text-sm text-sky-300">{selectedHotspot.techSpec}</p>
                 </div>
               </div>
@@ -257,7 +257,7 @@ export default function HydraShowcase({ onOpenDatasheet }: HydraShowcaseProps) {
                 id={`${tabsId}-panel`}
                 aria-labelledby={`${tabsId}-tab-${CAPABILITY_TABS[activeTab].id}`}
                 tabIndex={0}
-                className="text-sm text-slate-300 leading-relaxed"
+                className="text-md text-slate-300"
               >
                 {CAPABILITY_TABS[activeTab].content}
               </p>

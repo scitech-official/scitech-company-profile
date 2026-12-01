@@ -14,6 +14,10 @@
   --color-brand-blue: #0086c9;
   --color-brand-blue-ink: #006699;
   --color-brand-blue-ink-hover: #00557f;
+
+  /* 15px step between text-sm (14) and text-base (16) for card descriptions → `text-md` */
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.6;
 }
 
 @layer theme {
@@ -67,15 +71,40 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
+/*
+ * TYPE SCALE (see SectionHeader.tsx for section headings)
+ *   h1 hero      36→56px  700  tracking-tight
+ *   h2 section   30→40px  600  -0.02em
+ *   h3 feature   20px     600  (services, portfolio, HYDRA inspector)
+ *   h3 card      18px     600  (SMART, workflow, compliance, FAQ, modals)
+ *   lead         16→18px  400  max 65ch
+ *   body         15–16px  400  (text-md / text-base)
+ *   eyebrow      14px     500
+ *   meta         12–13px  400–500
+ *   data         JetBrains Mono, tabular figures
+ * In @layer base so Tailwind utilities can still override per element.
+ */
+@layer base {
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    text-wrap: balance;
+  }
 
-/* Mono is reserved for technical data: specs, metrics, stack, tags. */
-code, pre, .font-mono {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Tight tracking only where type is large; small headings keep default spacing. */
+  h1, h2 {
+    letter-spacing: -0.02em;
+  }
+
+  /* Avoid a lone word on the last line of paragraphs (common with long Indonesian words). */
+  p, li, dd {
+    text-wrap: pretty;
+  }
+
+  /* Mono is reserved for technical data: specs, metrics, stack, tags. */
+  code, pre, .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 /* Keep anchored sections clear of the sticky 72px header. */

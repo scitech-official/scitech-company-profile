@@ -3,10 +3,11 @@
 import { useId, useState } from "react";
 import { useInView } from "@/hooks/useInView";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
+import SectionHeader from "@/components/SectionHeader";
 
 const INPUT_CLASS =
   "w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-base sm:text-sm transition-colors";
-const LABEL_CLASS = "block text-sm font-semibold text-slate-700 mb-1.5";
+const LABEL_CLASS = "block text-sm font-medium text-slate-700 mb-1.5";
 
 export default function ContactSection() {
   const { ref: kontakAnimRef, inView: kontakAnimInView } = useInView(0.15);
@@ -61,16 +62,11 @@ Atas perhatian dan kerja samanya, saya ucapkan terima kasih.`);
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Left Column: Direct Info */}
           <div className={`space-y-8 ${kontakAnimInView ? "animate-fade-in-left" : "reveal-hidden"}`}>
-            <div className="space-y-4">
-              <p className="text-sm font-semibold text-brand-orange-ink">Mulai Kolaborasi Strategis</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-                Diskusikan Kebutuhan Rekayasa Sistem Anda Bersama Kami
-              </h2>
-              <p className="text-base text-slate-600 leading-relaxed">
-                Apakah Anda merencanakan otomatisasi pertanian dengan kontroler IoT, pembangunan portal software
-                enterprise, maupun pipeline AI analitik—tim rekayasa SCI Tech siap membantu memetakan solusi optimalnya.
-              </p>
-            </div>
+            <SectionHeader
+              eyebrow="Mulai Kolaborasi Strategis"
+              title="Diskusikan Kebutuhan Rekayasa Sistem Anda Bersama Kami"
+              description="Apakah Anda merencanakan otomatisasi pertanian dengan kontroler IoT, pembangunan portal software enterprise, maupun pipeline AI analitik—tim rekayasa SCI Tech siap membantu memetakan solusi optimalnya."
+            />
 
             <ul className="space-y-4 pt-2">
               <li>
@@ -85,7 +81,7 @@ Atas perhatian dan kerja samanya, saya ucapkan terima kasih.`);
                   </span>
                   <span>
                     <span className="block text-sm text-slate-500">WhatsApp (respon cepat)</span>
-                    <span className="block text-base font-bold text-slate-900 mt-0.5 tabular-nums">
+                    <span className="block text-base font-semibold text-slate-900 mt-0.5 tabular-nums">
                       +62 895-1325-9281
                     </span>
                     <span className="block text-sm text-slate-500">Senin – Sabtu, 08.00 – 17.00 WIB</span>
@@ -104,7 +100,7 @@ Atas perhatian dan kerja samanya, saya ucapkan terima kasih.`);
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm text-slate-500">Email Resmi Perusahaan</span>
-                    <span className="block text-base font-bold text-slate-900 mt-0.5 break-all">
+                    <span className="block text-base font-semibold text-slate-900 mt-0.5 break-all">
                       solusicerdasinfratech@gmail.com
                     </span>
                     <span className="block text-sm text-slate-500">
@@ -120,7 +116,7 @@ Atas perhatian dan kerja samanya, saya ucapkan terima kasih.`);
                 </span>
                 <span>
                   <span className="block text-sm text-slate-500">Kantor Pusat Rekayasa</span>
-                  <span className="block text-base font-bold text-slate-900 mt-0.5">Jember, Jawa Timur, Indonesia</span>
+                  <span className="block text-base font-semibold text-slate-900 mt-0.5">Jember, Jawa Timur, Indonesia</span>
                   <span className="block text-sm text-slate-500">
                     Siap pengiriman &amp; instalasi on-site ke seluruh nusantara
                   </span>
@@ -134,7 +130,7 @@ Atas perhatian dan kerja samanya, saya ucapkan terima kasih.`);
             <div className="p-7 sm:p-9 rounded-2xl border border-slate-200 bg-[#f8f9fb]">
               <div className="flex flex-wrap items-start justify-between gap-4 pb-6 mb-6 border-b border-slate-200">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">Formulir Permintaan Konsultasi</h3>
+                  <h3 className="text-lg font-semibold text-slate-900 leading-snug">Formulir Permintaan Konsultasi</h3>
                   <p className="text-sm text-slate-500 mt-1">Estimasi respon teknis dalam 1x24 jam kerja</p>
                 </div>
                 <div

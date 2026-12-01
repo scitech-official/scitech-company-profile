@@ -24,8 +24,8 @@ export default function CompanyProfileModal({ onClose }: CompanyProfileModalProp
         {/* Header */}
         <div className="p-6 sm:p-8 bg-slate-900 text-white flex items-start justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-brand-orange">Dokumen Resmi B2B</p>
-            <h2 id={titleId} className="text-xl sm:text-2xl font-bold">
+            <p className="text-xs font-medium text-brand-orange">Dokumen Resmi B2B</p>
+            <h2 id={titleId} className="text-xl sm:text-2xl font-semibold">
               Profil Perusahaan SCI Tech
             </h2>
             <p className="text-sm text-slate-300">
@@ -43,9 +43,9 @@ export default function CompanyProfileModal({ onClose }: CompanyProfileModalProp
         </div>
 
         {/* Content */}
-        <div className="p-6 sm:p-8 space-y-6 text-sm text-slate-600 max-h-[55vh] overflow-y-auto">
+        <div className="p-6 sm:p-8 space-y-6 text-md text-slate-600 max-h-[55vh] overflow-y-auto">
           <div>
-            <h3 className="text-base font-bold text-slate-900 mb-1">Tentang Organisasi</h3>
+            <h3 className="text-lg font-semibold text-slate-900 mb-1">Tentang Organisasi</h3>
             <p className="leading-relaxed">
               SCI Tech adalah startup konsultan teknologi dan rekayasa data independen yang beroperasi dari Jember,
               Jawa Timur. Menghadirkan solusi arsitektur hulu-ke-hilir mulai dari perancangan sirkuit perangkat keras
@@ -55,25 +55,25 @@ export default function CompanyProfileModal({ onClose }: CompanyProfileModalProp
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
             <div>
-              <dt className="text-xs font-semibold text-slate-500">Kantor &amp; Lab</dt>
-              <dd className="font-semibold text-slate-800 mt-0.5">Jl. Raden Patah VI No. 90, Jember</dd>
+              <dt className="text-xs font-medium text-slate-500">Kantor &amp; Lab</dt>
+              <dd className="font-medium text-slate-800 mt-0.5">Jl. Raden Patah VI No. 90, Jember</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-slate-500">Lead Consultant</dt>
-              <dd className="font-semibold text-slate-800 mt-0.5">Gilang Maulana Bilhaq, S.Kom.</dd>
+              <dt className="text-xs font-medium text-slate-500">Lead Consultant</dt>
+              <dd className="font-medium text-slate-800 mt-0.5">Gilang Maulana Bilhaq, S.Kom.</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-slate-500">Fokus Pasar</dt>
-              <dd className="font-semibold text-slate-800 mt-0.5">B2B, Sektor Publik &amp; Agrikultur</dd>
+              <dt className="text-xs font-medium text-slate-500">Fokus Pasar</dt>
+              <dd className="font-medium text-slate-800 mt-0.5">B2B, Sektor Publik &amp; Agrikultur</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-slate-500">Kerahasiaan</dt>
-              <dd className="font-semibold text-emerald-700 mt-0.5">Perjanjian Kerahasiaan (NDA) Tersedia</dd>
+              <dt className="text-xs font-medium text-slate-500">Kerahasiaan</dt>
+              <dd className="font-medium text-emerald-700 mt-0.5">Perjanjian Kerahasiaan (NDA) Tersedia</dd>
             </div>
           </dl>
 
           <div>
-            <h3 className="text-base font-bold text-slate-900 mb-2">Pilar Rekayasa Utama</h3>
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">Pilar Rekayasa Utama</h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {PILLARS.map((p) => (
                 <li key={p} className="flex items-start gap-2">
@@ -92,7 +92,7 @@ export default function CompanyProfileModal({ onClose }: CompanyProfileModalProp
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-full border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="px-4 py-2.5 rounded-full border border-slate-300 text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
             >
               Tutup
             </button>

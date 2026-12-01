@@ -3,6 +3,7 @@
 import { useInView } from "@/hooks/useInView";
 import { SERVICES_DATA } from "@/data/landingData";
 import Icon from "@/components/Icon";
+import SectionHeader from "@/components/SectionHeader";
 
 export default function ServicesSection() {
   const { ref: layananAnimRef, inView: layananAnimInView } = useInView(0.15);
@@ -15,16 +16,12 @@ export default function ServicesSection() {
             layananAnimInView ? "animate-fade-in-up" : "reveal-hidden"
           }`}
         >
-          <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-semibold text-brand-orange-ink">Keahlian &amp; Kapabilitas Inti</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-              4 Pilar Layanan Solusi Rekayasa Terpadu
-            </h2>
-            <p className="text-base text-slate-600">
-              Dari coding aplikasi custom hingga deployment sensor hardware lapangan, kami menyatukan disiplin ilmu
-              rekayasa secara menyeluruh.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="Keahlian & Kapabilitas Inti"
+            title="4 Pilar Layanan Solusi Rekayasa Terpadu"
+            description="Dari coding aplikasi custom hingga deployment sensor hardware lapangan, kami menyatukan disiplin ilmu rekayasa secara menyeluruh."
+            className="max-w-2xl"
+          />
           <a
             className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-blue-ink hover:bg-brand-blue-ink-hover transition-colors self-start md:self-auto"
             href="#kontak"
@@ -52,25 +49,25 @@ export default function ServicesSection() {
                   {pilar.label}
                 </span>
 
-                <h3 className="mt-5 text-xl font-bold text-slate-900 leading-tight">{pilar.title}</h3>
-                <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">{pilar.desc}</p>
+                <h3 className="mt-5 text-xl font-semibold text-slate-900 leading-snug">{pilar.title}</h3>
+                <p className="text-base text-slate-600 mt-2 leading-relaxed">{pilar.desc}</p>
 
                 <ul className="mt-5 space-y-3 flex-1">
                   {pilar.items.map(([sub, text]) => (
-                    <li key={sub} className="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed">
+                    <li key={sub} className="flex items-start gap-2.5 text-md text-slate-600">
                       <span
                         aria-hidden="true"
                         className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${isBlue ? "bg-brand-blue" : "bg-brand-orange"}`}
                       />
                       <span>
-                        <strong className="text-slate-800">{sub}</strong> {text}
+                        <strong className="font-semibold text-slate-800">{sub}</strong> {text}
                       </span>
                     </li>
                   ))}
                 </ul>
 
                 <p className="mt-6 pt-4 border-t border-slate-100 text-sm text-slate-500">
-                  <span className="font-semibold">Stack:</span>{" "}
+                  <span className="font-medium">Stack:</span>{" "}
                   <span className="font-mono text-[13px] text-slate-700">{pilar.tech}</span>
                 </p>
               </li>

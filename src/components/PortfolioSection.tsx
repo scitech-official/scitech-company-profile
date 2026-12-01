@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useInView } from "@/hooks/useInView";
 import { PORTFOLIO_ITEMS, PortfolioItem } from "@/data/landingData";
 import Icon from "@/components/Icon";
+import SectionHeader from "@/components/SectionHeader";
 
 type Filter = "all" | PortfolioItem["filterGroup"];
 
@@ -36,16 +37,12 @@ export default function PortfolioSection() {
             portofolioAnimInView ? "animate-fade-in-up" : "reveal-hidden"
           }`}
         >
-          <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-semibold text-brand-orange">Rekam Jejak &amp; Studi Kasus</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-              Portofolio Rekayasa &amp; Implementasi Nyata
-            </h2>
-            <p className="text-base text-slate-600">
-              Setiap karya kami diukur dari dampak strategis dan efisiensi nyata yang dirasakan oleh mitra, bukan sekadar
-              baris kode yang terselesaikan.
-            </p>
-          </div>
+          <SectionHeader
+            eyebrow="Rekam Jejak & Studi Kasus"
+            title="Portofolio Rekayasa & Implementasi Nyata"
+            description="Setiap karya kami diukur dari dampak strategis dan efisiensi nyata yang dirasakan oleh mitra, bukan sekadar baris kode yang terselesaikan."
+            className="max-w-2xl"
+          />
 
           <a
             className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-orange-ink hover:bg-brand-orange-ink-hover transition-colors self-start md:self-auto"
@@ -131,16 +128,16 @@ export default function PortfolioSection() {
 
               <div className="p-6 sm:p-7 flex flex-col flex-1 gap-5">
                 <div className="space-y-2">
-                  <p className="text-sm font-semibold text-slate-500">{item.client}</p>
-                  <h3 className="text-xl font-bold text-slate-900 leading-snug">{item.title}</h3>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{item.desc}</p>
+                  <p className="text-sm font-medium text-slate-500">{item.client}</p>
+                  <h3 className="text-xl font-semibold text-slate-900 leading-snug">{item.title}</h3>
+                  <p className="text-base text-slate-600 leading-relaxed">{item.desc}</p>
                 </div>
 
                 {item.metric && (
                   <div className="mt-auto p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-4">
                     <p className="text-2xl sm:text-3xl font-bold font-mono text-slate-900 shrink-0">{item.metric}</p>
                     <div>
-                      <p className="text-sm font-bold text-slate-800 leading-tight">{item.metricLabel}</p>
+                      <p className="text-sm font-semibold text-slate-800 leading-snug">{item.metricLabel}</p>
                       <p className="text-sm text-slate-500 mt-0.5">{item.metricNote}</p>
                     </div>
                   </div>

@@ -45,7 +45,7 @@ export default function Footer() {
                 Jember, Jawa Timur. Solusi hulu-ke-hilir untuk B2B, agrikultur modern, dan instansi pemerintahan.
               </p>
               <address className="not-italic text-sm space-y-1">
-                <span className="block font-semibold text-slate-200">Alamat Kantor &amp; Lab</span>
+                <span className="block font-medium text-slate-200">Alamat Kantor &amp; Lab</span>
                 <span className="block">Jl. Raden Patah VI No. 90, Jember, Jawa Timur</span>
               </address>
             </div>
@@ -84,7 +84,7 @@ export default function Footer() {
               <h2 className={HEADING_CLASS}>Kontak &amp; Legalitas</h2>
               <div className="text-sm space-y-1.5 bg-slate-900/80 p-4 rounded-xl border border-slate-800">
                 <a
-                  className="block text-white font-semibold tabular-nums hover:underline"
+                  className="block text-white font-medium tabular-nums hover:underline"
                   href="https://wa.me/6289513259281"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -98,7 +98,7 @@ export default function Footer() {
               </div>
               <div className="pt-3 text-sm leading-snug border-t border-slate-800">
                 <span className="block text-slate-400">Lead Author &amp; Consultant</span>
-                <span className="block text-slate-200 font-semibold">Gilang Maulana Bilhaq, S.Kom.</span>
+                <span className="block text-slate-200 font-medium">Gilang Maulana Bilhaq, S.Kom.</span>
                 <span className="block text-slate-400">Principal Consultant &amp; Lead Engineer</span>
               </div>
             </div>
