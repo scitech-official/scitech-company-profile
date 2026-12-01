@@ -82,8 +82,8 @@ body {
  *   tagline in the SCI Tech logo; body text stays at normal width.
  *
  * TYPE SCALE (see SectionHeader.tsx for section headings)
- *   h1 hero      36→56px  700  width 112%  -0.02em
- *   h2 section   30→40px  600  width 112%  -0.015em
+ *   h1 hero      36→56px  700  width 108%  -0.02em
+ *   h2 section   30→40px  600  width 108%  -0.015em
  *   h3 feature   20px     600  (services, portfolio, HYDRA inspector)
  *   h3 card      18px     600  (SMART, workflow, compliance, FAQ, modals)
  *   lead         16→18px  400  max 65ch
@@ -100,7 +100,7 @@ body {
 
   /* Expanded width on large headings; small headings only slightly, so they stay compact. */
   h1, h2 {
-    font-stretch: 112%;
+    font-stretch: 108%;
   }
 
   h3, h4, .font-display {
