@@ -28,7 +28,7 @@ export default function Hero({ onOpenCompanyProfile }: HeroProps) {
               Startup Konsultan IT &amp; Rekayasa Data · Jember, Jawa Timur
             </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-slate-900 leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-slate-900 leading-[1.08]">
               Mitra Rekayasa Teknologi &amp; Transformasi Digital <span className="text-brand-orange-ink">Terdepan</span>
             </h1>
 

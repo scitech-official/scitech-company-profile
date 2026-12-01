@@ -18,6 +18,10 @@
   /* 15px step between text-sm (14) and text-base (16) for card descriptions → `text-md` */
   --text-md: 0.9375rem;
   --text-md--line-height: 1.6;
+
+  /* Font families (loaded via next/font in layout.tsx). `font-sans` / `font-mono` utilities use these. */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer theme {
@@ -63,7 +67,7 @@ html.lenis, html.lenis body {
 }
 
 body {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   color: #334155;
   background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
@@ -72,9 +76,14 @@ body {
 }
 
 /*
+ * TYPEFACES: Archivo (headings + body, one variable file with width axis),
+ *            JetBrains Mono (technical data only).
+ *   Headings are slightly expanded (font-stretch) to echo the wide, tracked
+ *   tagline in the SCI Tech logo; body text stays at normal width.
+ *
  * TYPE SCALE (see SectionHeader.tsx for section headings)
- *   h1 hero      36→56px  700  tracking-tight
- *   h2 section   30→40px  600  -0.02em
+ *   h1 hero      36→56px  700  width 112%  -0.02em
+ *   h2 section   30→40px  600  width 112%  -0.015em
  *   h3 feature   20px     600  (services, portfolio, HYDRA inspector)
  *   h3 card      18px     600  (SMART, workflow, compliance, FAQ, modals)
  *   lead         16→18px  400  max 65ch
@@ -86,13 +95,25 @@ body {
  */
 @layer base {
   h1, h2, h3, h4, .font-display {
-    font-family: var(--font-space-grotesk), system-ui, sans-serif;
     text-wrap: balance;
   }
 
-  /* Tight tracking only where type is large; small headings keep default spacing. */
+  /* Expanded width on large headings; small headings only slightly, so they stay compact. */
   h1, h2 {
+    font-stretch: 112%;
+  }
+
+  h3, h4, .font-display {
+    font-stretch: 105%;
+  }
+
+  /* Tight tracking only where type is large; wider letterforms need less of it. */
+  h1 {
     letter-spacing: -0.02em;
+  }
+
+  h2 {
+    letter-spacing: -0.015em;
   }
 
   /* Avoid a lone word on the last line of paragraphs (common with long Indonesian words). */
@@ -102,7 +123,7 @@ body {
 
   /* Mono is reserved for technical data: specs, metrics, stack, tags. */
   code, pre, .font-mono {
-    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 }
